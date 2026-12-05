@@ -301,5 +301,102 @@ setInterval(function() {
   }
 }, 120000); // 120000 मिलीसेकंड = ठीक 2 मिनट (दो मिनट)
 </script>
-     
+<!-- PRO GAME UPGRADE PACK (Radar, Fullscreen, Smooth FPS & Poki Fix) -->
+<div id="pro-controls" style="position:fixed;top:12px;right:12px;z-index:9998;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:auto;">
+  <button id="fs-btn" onclick="toggleFullScreen()" style="background:rgba(0,0,0,0.65);color:#fff;border:1px solid rgba(255,255,255,0.3);padding:6px 12px;border-radius:20px;font-family:sans-serif;font-size:12px;font-weight:bold;cursor:pointer;backdrop-filter:blur(4px);">⛶ Full Screen</button>
+  <canvas id="pro-radar" width="100" height="100" style="border-radius:50%;background:rgba(10,15,35,0.75);border:2px solid rgba(255,255,255,0.35);box-shadow:0 4px 12px rgba(0,0,0,0.4);display:none;"></canvas>
+</div>
+
+<script>
+// 1. पुराना PokiSDK एरर फिक्स (ताकि Watch Ad बटन स्मूद चले)
+window.PokiSDK = {
+  init: () => Promise.resolve(),
+  gameLoadingFinished: () => {},
+  gameplayStart: () => {},
+  gameplayStop: () => {},
+  commercialBreak: () => Promise.resolve(),
+  rewardedBreak: () => Promise.resolve(true)
+};
+
+// 2. गेम को सुपर स्मूद (Lag-Free) बनाने के लिए FPS ऑप्टिमाइज़ेशन
+window.addEventListener('load', function() {
+  if (typeof renderer !== 'undefined' && renderer.setPixelRatio) {
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+  }
+});
+
+// 3. फुल स्क्रीन (Full Screen) बटन फंक्शन
+function toggleFullScreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen().catch(() => {});
+    document.getElementById('fs-btn').innerText = '✖ Exit Full';
+  } else {
+    if (document.exitFullscreen) document.exitFullscreen();
+    document.getElementById('fs-btn').innerText = '⛶ Full Screen';
+  }
+}
+
+// 4. लाइव मिनी-मैप (Radar) और मोबाइल वाइब्रेशन सिस्टम
+(function initProRadar() {
+  const radar = document.getElementById('pro-radar');
+  const rctx = radar.getContext('2d');
+  let lastScore = 0;
+
+  setInterval(function() {
+    if (typeof state === 'undefined' || state !== 'play' || typeof snakes === 'undefined' || !snakes[0]) {
+      radar.style.display = 'none';
+      return;
+    }
+    radar.style.display = 'block';
+    const me = snakes[0];
+    const mapRadius = typeof R !== 'undefined' ? R : 700;
+
+    // पावर-अप या फल खाने पर हल्का वाइब्रेशन
+    if (me.seg && me.seg.length > lastScore + 5) {
+      if (navigator.vibrate) navigator.vibrate(35);
+    }
+    lastScore = me.seg ? me.seg.length : 0;
+
+    // रडार साफ करें
+    rctx.clearRect(0, 0, 100, 100);
+    
+    // रडार के गोल घेरे
+    rctx.strokeStyle = 'rgba(255,255,255,0.15)';
+    rctx.lineWidth = 1;
+    rctx.beginPath(); rctx.arc(50, 50, 25, 0, Math.PI * 2); rctx.stroke();
+
+    // पावर-अप और मैग्नेट (पीले बिंदु)
+    if (typeof pu !== 'undefined' && Array.isArray(pu)) {
+      rctx.fillStyle = '#ffd700';
+      pu.forEach(p => {
+        if (p && p.mesh) {
+          let rx = 50 + (p.mesh.position.x / mapRadius) * 45;
+          let ry = 50 + (p.mesh.position.z / mapRadius) * 45;
+          rctx.beginPath(); rctx.arc(rx, ry, 2.5, 0, Math.PI * 2); rctx.fill();
+        }
+      });
+    }
+
+    // दुश्मन सांप (लाल बिंदु)
+    rctx.fillStyle = '#ff4757';
+    for (let i = 1; i < snakes.length; i++) {
+      let s = snakes[i];
+      if (s && s.alive && s.seg && s.seg[0]) {
+        let rx = 50 + (s.seg[0].x / mapRadius) * 45;
+        let ry = 50 + (s.seg[0].z / mapRadius) * 45;
+        rctx.beginPath(); rctx.arc(rx, ry, 2.5, 0, Math.PI * 2); rctx.fill();
+      }
+    }
+
+    // खिलाड़ी का अपना सांप (चमकता हरा बिंदु)
+    if (me.alive && me.seg && me.seg[0]) {
+      let mx = 50 + (me.seg[0].x / mapRadius) * 45;
+      let my = 50 + (me.seg[0].z / mapRadius) * 45;
+      rctx.fillStyle = '#2ed573';
+      rctx.beginPath(); rctx.arc(mx, my, 4, 0, Math.PI * 2); rctx.fill();
+    }
+  }, 150);
+})();
+</script>
+<!-- PRO GAME UPGRADE PACK END -->     
 </body></html>
