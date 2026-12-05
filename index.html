@@ -400,4 +400,16 @@ function toggleFullScreen() {
 })();
 </script>
 <!-- PRO GAME UPGRADE PACK END -->     
+<!-- Auto Mute Sound When Game Minimized -->
+<script>
+document.addEventListener('visibilitychange', function() {
+  if (typeof ac !== 'undefined' && ac) {
+    if (document.hidden) {
+      if (ac.state === 'running') ac.suspend();
+    } else {
+      if (ac.state === 'suspended') ac.resume();
+    }
+  }
+});
+</script>    
 </body></html>
