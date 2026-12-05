@@ -291,4 +291,15 @@ function openLegal(type) {
 }
 </script>
 <!-- AdSense Legal Pages Footer & Popup End -->
+<!-- Auto Power-Up & Magnet Every 2.5 Minutes -->
+<script>
+setInterval(function() {
+  if (typeof state !== 'undefined' && state === 'play' && typeof spawnPU === 'function') {
+    // 40% चांस मैग्नेट (0) आने का और 60% बाकी पावर-अप (1, 2, 3) का
+    let powerType = Math.random() < 0.7 ? 0 : Math.floor(Math.random() * 4);
+    spawnPU(powerType);
+  }
+}, 120000); // 120000 मिलीसेकंड = ठीक 2 मिनट (दो मिनट)
+</script>
+     
 </body></html>
