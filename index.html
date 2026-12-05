@@ -17,7 +17,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.
 const cfg=Object.assign({vol:.6,q:-1},store.get('usa2_cfg',{})),prof=Object.assign({best:0,coins:0,skin:'orange',own:['orange'],hue:0,nick:''},store.get('usa2_prof',{}));
 if(!Array.isArray(prof.own)||!prof.own.length)prof.own=['orange'];
 if(cfg.q<0)cfg.q=(navigator.hardwareConcurrency||4)<=4?0:1;
-const R=700,MAXS=999999,FRAD=95,NB=50,U=$('usa'),cv=$('u-c');
+const R=700,MAXS=25000,FRAD=95,NB=50,U=$('usa'),cv=$('u-c');
 let T=0,snakes=[],P=null,mode=null,curMode='',state='menu',nat=0,spawnQ=[],sess=0,endT=0,bh=false,puT=3,sel=0;
 const pw={energy:0,magnet:0,gum:0,shield:0},K={},joy={on:0,x:0,y:0,id:null,ax:0,ay:0};
 let adBusy=false,adMute=false,paused=false,gpOn=false,booted=false;
