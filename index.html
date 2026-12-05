@@ -425,4 +425,239 @@ document.addEventListener('visibilitychange', function() {
   }
 });
 </script>    
+<!-- MEGA ROYAL UPDATE PACK (PART 1: 100 Skins, 25K Box, Crown & Shop) START -->
+<style>
+#royal-shop-btn{position:fixed;top:110px;right:12px;z-index:9998;background:linear-gradient(45deg,#ff9800,#ff5722);color:#fff;border:2px solid #ffe082;padding:7px 14px;border-radius:20px;font-family:sans-serif;font-size:12px;font-weight:bold;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,0.4);}
+#royal-modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(10,14,35,0.94);z-index:10001;flex-direction:column;align-items:center;justify-content:center;font-family:sans-serif;color:#fff;}
+#royal-box{background:#161d42;border:2px solid #ffd700;border-radius:16px;width:90%;max-width:480px;max-height:82vh;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 0 25px rgba(255,215,0,0.3);}
+#royal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px;overflow-y:auto;}
+.r-card{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:10px;padding:8px;text-align:center;font-size:11px;cursor:pointer;}
+.r-card.active{border:2px solid #2ed573;background:rgba(46,213,115,0.2);}
+#mystery-popup{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.88);z-index:10005;align-items:center;justify-content:center;text-align:center;font-family:sans-serif;color:#fff;}
+</style>
+
+<button id="royal-shop-btn" onclick="openRoyalShop()">👑 100 Skins & Crown</button>
+
+<div id="royal-modal">
+  <div id="royal-box">
+    <div style="padding:12px 16px;background:#0f1430;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffd700;">
+      <div>
+        <b style="color:#ffd700;font-size:15px;">👑 100 Royal Skins & Hats</b>
+        <div id="r-coin-txt" style="font-size:12px;color:#2ed573;margin-top:2px;">Coins: 0</div>
+      </div>
+      <button onclick="document.getElementById('royal-modal').style.display='none'" style="background:#ff4757;color:#fff;border:none;border-radius:50%;width:28px;height:28px;font-weight:bold;cursor:pointer;">X</button>
+    </div>
+    <div style="padding:8px 12px;background:rgba(255,215,0,0.12);display:flex;justify-content:space-between;align-items:center;font-size:12px;">
+      <span>👑 Sheru Bhai Royal Crown:</span>
+      <button id="crown-toggle-btn" onclick="toggleRoyalCrown()" style="background:#ffd700;color:#000;border:none;padding:5px 10px;border-radius:12px;font-weight:bold;cursor:pointer;">Locked (Reach 25,000)</button>
+    </div>
+    <div id="royal-grid"></div>
+  </div>
+</div>
+
+<div id="mystery-popup">
+  <div style="background:linear-gradient(135deg,#1e2756,#0d112b);border:3px solid #ffd700;border-radius:20px;padding:24px;width:85%;max-width:380px;box-shadow:0 0 40px #ffd700;">
+    <div style="font-size:48px;">🎁👑</div>
+    <h2 style="color:#ffd700;margin:8px 0;">25,000 ROYAL BOX!</h2>
+    <p style="font-size:13px;line-height:1.5;color:#e0e6ff;">बधाई हो! आपने 25,000 का आंकड़ा पार कर लिया है। आपको मिला है:<br><b>1. 👑 शेरू भाई स्टाइल शाही राजा टोपी</b><br><b>2. 💎 एक्सक्लूसिव रॉयल डायमंड रंग</b><br><b>3. 🪙 +5,000 बोनस कॉइन!</b></p>
+    <button onclick="claim25kBox()" style="background:linear-gradient(45deg,#ffd700,#ff9800);color:#000;border:none;padding:10px 24px;border-radius:20px;font-weight:bold;font-size:14px;cursor:pointer;margin-top:10px;">इनाम प्राप्त करें (Claim)</button>
+  </div>
+</div>
+<script>
+// MEGA ROYAL UPDATE PACK (PART 2: Smart 25K AI, 100 Skins, 3D Crown, 2x Coins)
+(function() {
+  // 1. सुरक्षित डेटा स्टोरेज (Safe Save System)
+  let rData = { coins: 500, unlocked:, activeSkin: 0, hasCrown: false, crownOn: false, claimed25k: false };
+  try {
+    let saved = JSON.parse(localStorage.getItem('usa2_royal_pack'));
+    if (saved) Object.assign(rData, saved);
+    if (typeof cfg !== 'undefined' && cfg.coins > rData.coins) rData.coins = cfg.coins;
+  } catch(e) {}
+
+  function saveRoyal() {
+    try {
+      localStorage.setItem('usa2_royal_pack', JSON.stringify(rData));
+      if (typeof cfg !== 'undefined') { cfg.coins = rData.coins; }
+    } catch(e) {}
+  }
+
+  // 2. 100 शानदार सांप और 3D गाड़ियों की लिस्ट (Crystal Clear HD Colors)
+  const baseTypes = [
+    { name: 'Royal Cobra', c1: '#ff2a5f', c2: '#ffd700', vehicle: 'none' },
+    { name: 'Cyber Jet', c1: '#00f2fe', c2: '#4facfe', vehicle: 'jet' },
+    { name: 'Space Rocket', c1: '#ff512f', c2: '#f09819', vehicle: 'rocket' },
+    { name: 'Alien UFO', c1: '#00ff87', c2: '#60efff', vehicle: 'ufo' },
+    { name: 'Fire Dragon', c1: '#ff0844', c2: '#ffb199', vehicle: 'dragon' },
+    { name: 'Bullet Train', c1: '#e0c3fc', c2: '#8ec5fc', vehicle: 'train' },
+    { name: 'Neon Viper', c1: '#f83600', c2: '#f9d423', vehicle: 'none' },
+    { name: 'Gold King', c1: '#ffd700', c2: '#ffffff', vehicle: 'crown' },
+    { name: 'Emerald Python', c1: '#11998e', c2: '#38ef7d', vehicle: 'none' },
+    { name: 'Galaxy Cruiser', c1: '#8e2de2', c2: '#4a00e0', vehicle: 'jet' }
+  ];
+
+  const all100Skins = [];
+  for (let i = 0; i < 100; i++) {
+    let b = baseTypes[i % baseTypes.length];
+    let tier = Math.floor(i / 10) + 1;
+    let hue = (i * 37) % 360;
+    all100Skins.push({
+      id: i,
+      name: i === 99 ? '💎 Exclusive Royal Diamond' : `${b.name} Mk-${tier}`,
+      color: i === 99 ? '#00ffff' : `hsl(${hue}, 95%, 55%)`,
+      price: i === 0 ? 0 : (i === 99 ? 99999 : i * 150),
+      exclusive25k: i === 99
+    });
+  }
+
+  // 3. शॉप और क्राउन बटन अपडेट
+  window.openRoyalShop = function() {
+    document.getElementById('royal-modal').style.display = 'flex';
+    document.getElementById('r-coin-txt').innerText = '🪙 Coins: ' + rData.coins + ' (2x Coin Boost Active)';
+    const cBtn = document.getElementById('crown-toggle-btn');
+    if (rData.hasCrown) {
+      cBtn.innerText = rData.crownOn ? '👑 Crown: ON (Wearing)' : '👑 Crown: OFF (Click to Wear)';
+      cBtn.style.background = rData.crownOn ? '#2ed573' : '#ffd700';
+    } else {
+      cBtn.innerText = '🔒 Reach 25,000 Length to Unlock';
+    }
+
+    const grid = document.getElementById('royal-grid');
+    grid.innerHTML = '';
+    all100Skins.forEach(sk => {
+      let owned = rData.unlocked.includes(sk.id);
+      let isAct = rData.activeSkin === sk.id;
+      let div = document.createElement('div');
+      div.className = 'r-card' + (isAct ? ' active' : '');
+      div.innerHTML = `
+        <div style="width:26px;height:26px;border-radius:50%;background:${sk.color};margin:0 auto 5px;box-shadow:0 0 8px ${sk.color};border:2px solid #fff;"></div>
+        <div style="font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${sk.name}</div>
+        <div style="color:${owned ? '#2ed573' : '#ffd700'};margin-top:4px;">
+          ${isAct ? '✅ Selected' : (owned ? 'Select' : (sk.exclusive25k ? '🎁 25K Box' : '🪙 ' + sk.price))}
+        </div>`;
+      div.onclick = function() {
+        if (owned) {
+          rData.activeSkin = sk.id;
+          applySkinColor(sk.color);
+          saveRoyal();
+          openRoyalShop();
+        } else if (!sk.exclusive25k && rData.coins >= sk.price) {
+          rData.coins -= sk.price;
+          rData.unlocked.push(sk.id);
+          rData.activeSkin = sk.id;
+          applySkinColor(sk.color);
+          saveRoyal();
+          openRoyalShop();
+        } else {
+          alert(sk.exclusive25k ? 'यह खास रंग केवल 25,000 स्कोर के मिस्ट्री बॉक्स से खुलेगा!' : 'पर्याप्त कॉइन नहीं हैं! गेम खेलकर 2x कॉइन कमाएं।');
+        }
+      };
+      grid.appendChild(div);
+    });
+  };
+
+  window.toggleRoyalCrown = function() {
+    if (!rData.hasCrown) {
+      alert('पहले गेम में 25,000 लंबाई (Length) तक पहुंचें! वहां स्पेशल बॉक्स में आपको शेरू भाई वाली राजा टोपी मिलेगी।');
+      return;
+    }
+    rData.crownOn = !rData.crownOn;
+    saveRoyal();
+    openRoyalShop();
+  };
+
+  window.claim25kBox = function() {
+    document.getElementById('mystery-popup').style.display = 'none';
+    rData.claimed25k = true;
+    rData.hasCrown = true;
+    rData.crownOn = true;
+    rData.coins += 5000;
+    if (!rData.unlocked.includes(99)) rData.unlocked.push(99);
+    rData.activeSkin = 99;
+    applySkinColor('#00ffff');
+    saveRoyal();
+  };
+
+  function applySkinColor(hexColor) {
+    try {
+      if (typeof snakes !== 'undefined' && snakes[0] && snakes[0].mesh && snakes[0].mesh.material) {
+        snakes[0].mesh.material.color.set(hexColor);
+      }
+    } catch(e) {}
+  }
+
+  // 4. 3D राजा वाली शाही टोपी (Sheru Bhai Royal Crown) निर्माण
+  let crownMesh = null;
+  function get3DCrown() {
+    if (crownMesh) return crownMesh;
+    if (typeof THREE === 'undefined') return null;
+    const grp = new THREE.Group();
+    const goldMat = new THREE.MeshBasicMaterial({ color: 0xffd700 });
+    const gemMat = new THREE.MeshBasicMaterial({ color: 0xff0044 });
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 0.9, 0.7, 12), goldMat);
+    grp.add(base);
+    for (let i = 0; i < 5; i++) {
+      let ang = (i / 5) * Math.PI * 2;
+      let spike = new THREE.Mesh(new THREE.ConeGeometry(0.25, 0.7, 6), goldMat);
+      spike.position.set(Math.cos(ang) * 0.9, 0.6, Math.sin(ang) * 0.9);
+      grp.add(spike);
+      let gem = new THREE.Mesh(new THREE.SphereGeometry(0.14, 8, 8), gemMat);
+      gem.position.set(Math.cos(ang) * 1.05, 0.1, Math.sin(ang) * 1.05);
+      grp.add(gem);
+    }
+    crownMesh = grp;
+    return crownMesh;
+  }
+
+  // 5. स्मार्ट AI (25,000 तक बढ़ने वाले) + 2x कॉइन + 25K बॉक्स चेकर
+  let prevCoins = typeof cfg !== 'undefined' ? (cfg.coins || 0) : 0;
+  setInterval(function() {
+    // 2x कॉइन बूस्ट सिस्टम
+    if (typeof cfg !== 'undefined' && cfg.coins > prevCoins) {
+      let diff = cfg.coins - prevCoins;
+      rData.coins += diff * 2; // दोगुने कॉइन जोड़ें
+      cfg.coins = rData.coins;
+      prevCoins = cfg.coins;
+      saveRoyal();
+    }
+
+    if (typeof state === 'undefined' || state !== 'play' || typeof snakes === 'undefined') return;
+
+    // खिलाड़ी का सांप चेक करें
+    const me = snakes[0];
+    if (me && me.alive && me.seg && me.seg[0]) {
+      // 25,000 लंबाई पर स्पेशल बॉक्स खोलें
+      if (me.seg.length >= 25000 && !rData.claimed25k) {
+        document.getElementById('mystery-popup').style.display = 'flex';
+      }
+
+      // 3D राजा वाली टोपी सांप के सिर पर लगाएं
+      if (typeof scene !== 'undefined') {
+        const cr = get3DCrown();
+        if (cr) {
+          if (rData.crownOn) {
+            if (!cr.parent) scene.add(cr);
+            cr.position.set(me.seg[0].x, 2.2, me.seg[0].z);
+            cr.rotation.y += 0.05;
+          } else if (cr.parent) {
+            scene.remove(cr);
+          }
+        }
+      }
+    }
+
+    // AI खिलाड़ियों को स्मार्ट बनाएं और 25,000 तक बढ़ाएं
+    for (let i = 1; i < snakes.length; i++) {
+      let ai = snakes[i];
+      if (ai && ai.alive && ai.seg && ai.seg.length < 25000) {
+        // AI को धीरे-धीरे बढ़ाएं ताकि 20,000 - 25,000 तक बड़े दुश्मन सांप बनें
+        if (Math.random() < 0.35 && ai.seg[ai.seg.length - 1]) {
+          let tail = ai.seg[ai.seg.length - 1];
+          ai.seg.push({ x: tail.x, z: tail.z });
+        }
+      }
+    }
+  }, 400);
+})();
+</script>
+<!-- MEGA ROYAL UPDATE PACK END -->
 </body></html>
