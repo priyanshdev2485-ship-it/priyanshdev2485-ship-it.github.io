@@ -291,16 +291,29 @@ function openLegal(type) {
 }
 </script>
 <!-- AdSense Legal Pages Footer & Popup End -->
-<!-- Auto Power-Up & Magnet Every 2.5 Minutes -->
+<!-- Guaranteed Magnet & Power-Up Every 2 Minutes -->
 <script>
 setInterval(function() {
-  if (typeof state !== 'undefined' && state === 'play' && typeof spawnPU === 'function') {
-    // 40% चांस मैग्नेट (0) आने का और 60% बाकी पावर-अप (1, 2, 3) का
-    let powerType = Math.random() < 0.7 ? 0 : Math.floor(Math.random() * 4);
-    spawnPU(powerType);
+  if (typeof state !== 'undefined' && state === 'play' && typeof snakes !== 'undefined' && snakes[0] && snakes[0].seg && snakes[0].seg[0]) {
+    const head = snakes[0].seg[0];
+    const angle = snakes[0].ang || 0;
+    // सांप के मुंह से ठीक थोड़ा आगे (40 कदम दूर) मैग्नेट पैदा करें
+    const px = head.x + Math.cos(angle) * 40;
+    const pz = head.z + Math.sin(angle) * 40;
+    
+    // अगर गेम का असली स्पॉन फंक्शन मौजूद है तो उसे चलाएं
+    if (typeof addPU === 'function') {
+      addPU(px, pz, 0); // 0 = मैग्नेट
+    } else if (typeof pu !== 'undefined' && Array.isArray(pu) && typeof puGeo === 'function' && typeof THREE !== 'undefined' && typeof scene !== 'undefined') {
+      const m = new THREE.Mesh(puGeo(0), new THREE.MeshBasicMaterial({color: 0xffd700}));
+      m.position.set(px, 1.2, pz);
+      scene.add(m);
+      pu.push({mesh: m, t: 0, x: px, z: pz});
+    }
   }
-}, 120000); // 120000 मिलीसेकंड = ठीक 2 मिनट (दो मिनट)
+}, 80000); // हर 2 मिनट (80000 मिलीसेकंड) में
 </script>
+     
 <!-- PRO GAME UPGRADE PACK (Radar, Fullscreen, Smooth FPS & Poki Fix) -->
 <div id="pro-controls" style="position:fixed;bottom:38px;right:10px;z-index:9998;pointer-events:auto;">
   <button id="fs-btn" onclick="toggleFullScreen()" style="background:rgba(0,0,0,0.5);color:#fff;border:1px solid rgba(255,255,255,0.2);padding:4px 10px;border-radius:12px;font-family:sans-serif;font-size:10px;cursor:pointer;">⛶ Full Screen</button>
