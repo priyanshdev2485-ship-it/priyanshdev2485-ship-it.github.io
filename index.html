@@ -17,7 +17,7 @@ const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.
 const cfg=Object.assign({vol:.6,q:-1},store.get('usa2_cfg',{})),prof=Object.assign({best:0,coins:0,skin:'orange',own:['orange'],hue:0,nick:''},store.get('usa2_prof',{}));
 if(!Array.isArray(prof.own)||!prof.own.length)prof.own=['orange'];
 if(cfg.q<0)cfg.q=(navigator.hardwareConcurrency||4)<=4?0:1;
-const R=700,MAXS=25000,FRAD=95,NB=50,U=$('usa'),cv=$('u-c');
+const R=700,MAXS=25000,FRAD=52,NB=50,U=$('usa'),cv=$('u-c');
 let T=0,snakes=[],P=null,mode=null,curMode='',state='menu',nat=0,spawnQ=[],sess=0,endT=0,bh=false,puT=3,sel=0;
 const pw={energy:0,magnet:0,gum:0,shield:0},K={},joy={on:0,x:0,y:0,id:null,ax:0,ay:0};
 let adBusy=false,adMute=false,paused=false,gpOn=false,booted=false;
@@ -228,7 +228,7 @@ for(let i=snakes.length-1;i>=0;i--)if(!snakes[i].alive&&snakes[i].bot){rm(snakes
 if(nat<990)spawnRand(5);
 if(play&&P&&!P.alive){endT-=dt;if(endT<=0)over()}}
 function anim(dt){for(const s of snakes)if(s.alive)draw(s);const cn=new Array(fM.length).fill(0);
-for(const f of food){if(!f.on)continue;f.k=Math.min(1,f.k+dt*4);const z=f.s*f.k;D.position.set(f.x,f.s*1.05+.08*Math.sin(T*2+f.ph),f.z);D.rotation.set(0,f.ry+T*.7,0);D.scale.setScalar(z);D.updateMatrix();fM[f.ty].setMatrixAt(cn[f.ty]++,D.matrix)}
+for(const f of food){if(!f.on)continue;f.k=Math.min(1,f.k+dt*4);const z=f.s*f.k;D.position.set(f.x,f.s*1.05+.08*Math.sin(T*2+f.ph),f.z);D.rotation.set(0,f.ry+T*.7,0);D.scale.setScalar(z*1.5);D.updateMatrix();fM[f.ty].setMatrixAt(cn[f.ty]++,D.matrix)}
 fM.forEach((m,t)=>{m.count=cn[t];m.instanceMatrix.needsUpdate=true});
 let j=0;for(const u of pus){if(u.on){u.g.position.set(u.x,1.4+.25*Math.sin(T*2.5+j),u.z);u.g.rotation.y=T*1.6}j++}
 if(P&&P.alive&&pw.shield>0){const h=P.seg[0];shield.visible=pw.shield>2||Math.sin(T*24)>0;shield.position.set(h.x,P.r,h.z);shield.scale.setScalar(P.r*3);shWire.rotation.y=T*1.3;shWire.rotation.x=T*.7;shIn.material.opacity=.12+.06*Math.sin(T*3)}else shield.visible=false;
