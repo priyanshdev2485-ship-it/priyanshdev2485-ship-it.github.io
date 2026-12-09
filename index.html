@@ -225,7 +225,7 @@ for(const o of snakes){if(o===s||!o.alive)continue;const ex=o.ext+s.r+2,qx=o.seg
 for(let i=spawnQ.length-1;i>=0;i--){if((spawnQ[i]-=dt)<=0){spawnQ.splice(i,1);spawnBot()}}
 for(let i=snakes.length-1;i>=0;i--)if(!snakes[i].alive&&snakes[i].bot){rm(snakes[i]);snakes.splice(i,1)}
 {const o=foc(),lim=(FRAD+12)**2;for(const f of food)if(f.on){const dx=f.x-o.x,dz=f.z-o.z;if(dx*dx+dz*dz>lim){f.on=0;if(f.nat)nat--}}}
-if(nat<240)spawnRand(1);
+if(nat<900)spawnRand(5);
 if(play&&P&&!P.alive){endT-=dt;if(endT<=0)over()}}
 function anim(dt){for(const s of snakes)if(s.alive)draw(s);const cn=new Array(fM.length).fill(0);
 for(const f of food){if(!f.on)continue;f.k=Math.min(1,f.k+dt*4);const z=f.s*f.k;D.position.set(f.x,f.s*1.05+.08*Math.sin(T*2+f.ph),f.z);D.rotation.set(0,f.ry+T*.7,0);D.scale.setScalar(z);D.updateMatrix();fM[f.ty].setMatrixAt(cn[f.ty]++,D.matrix)}
