@@ -216,7 +216,7 @@ const h=P.seg[0];for(const u of pus){if(!u.on)continue;const dx=u.x-h.x,dz=u.z-h
 for(const s of snakes){if(!s.alive)continue;
 if(s.bot){const o=foc();if(Math.hypot(s.seg[0].x-o.x,s.seg[0].z-o.z)>170){s.alive=false;s.mesh.visible=s.head.visible=false;spawnQ.push(1);continue}s.c-=dt;if(s.c<0){think(s);s.c=.12+rnd()*.1}}
 if(s.boost&&!(s.p&&pw.energy>0)){s.grow-=1.4*dt;if(s.grow<1)s.boost=false}
-s.n=cl(10+Math.floor(s.grow),10,MAXS-1);while(s.seg.length<s.n)s.seg.push({...s.seg[s.seg.length-1]});while(s.seg.length>s.n)s.seg.pop();
+if(!s.p&&s.grow<24990)s.grow+=dt*180;s.n=cl(10+Math.floor(s.grow),10,MAXS-1);while(s.seg.length<s.n)s.seg.push({...s.seg[s.seg.length-1]});while(s.seg.length>s.n)s.seg.pop();
 s.r=.5+Math.min(.5,(s.n-10)*.003);s.ext=s.n*s.r*.62+3;mv(s,dt);eat(s)}
 for(const s of snakes){if(!s.alive)continue;const h=s.seg[0],god=s.p&&pw.shield>0;
 if(Math.hypot(h.x,h.z)>R-s.r){if(god){s.a=s.tg=Math.atan2(-h.z,-h.x);h.x*=.98;h.z*=.98}else{kill(s,null);continue}}
